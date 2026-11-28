@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rumah Tangga Wijaya — Anggaran Keluarga November 2026</title>
+<meta name="description" content="Situs anggaran rumah tangga Keluarga Wijaya: pemasukan, pengeluaran, anggaran per kategori, laporan, dan target tabungan bulan November 2026. Semua data tersimpan di perangkat ini.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#/dashboard">
+      <span class="brand-mark" aria-hidden="true">⌂</span>
+      <span class="brand-text"><strong>Rumah Tangga Wijaya</strong><small>Anggaran keluarga · November 2026</small></span>
+    </a>
+    <nav class="mainnav" aria-label="Navigasi utama">
+      <a href="#/dashboard" data-nav="dashboard">Dasbor</a>
+      <a href="#/transaksi" data-nav="transaksi">Transaksi</a>
+      <a href="#/anggaran" data-nav="anggaran">Anggaran</a>
+      <a href="#/laporan" data-nav="laporan">Laporan</a>
+      <a href="#/goals" data-nav="goals">Target Tabungan</a>
+      <a href="#/kalkulator" data-nav="kalkulator">Kalkulator Harian</a>
+    </nav>
+    <p class="month-chip">Nov 2026 · 4 anggota keluarga</p>
+  </div>
+</header>
+
+<main class="wrap" id="app">
+  <section id="view-dashboard" class="view" aria-label="Dasbor">
+    <h1>Dasbor November 2026</h1>
+    <p class="lede">Pemasukan Rp12.500.000 sudah masuk semua. Pengeluaran tercatat sampai 28 November — masih ada <strong id="days-left">2 hari</strong> lagi di bulan ini.</p>
+    <div class="stat-grid" id="stat-grid"></div>
+    <div class="two-col">
+      <div class="card">
+        <h2>Pengeluaran per kategori</h2>
+        <div class="donut-wrap">
+          <div id="donut" role="img" aria-label="Diagram pengeluaran per kategori"></div>
+          <ul class="legend" id="donut-legend"></ul>
+        </div>
+        <p class="hint">Klik sebuah kategori di legenda untuk melihat transaksinya.</p>
+      </div>
+      <div class="card">
+        <h2>Anggaran yang paling mendesak</h2>
+        <div id="urgent-budgets"></div>
+        <a class="btn btn-ghost" href="#/anggaran">Lihat semua anggaran →</a>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Transaksi terbaru</h2>
+      <div id="recent-list"></div>
+      <a class="btn btn-ghost" href="#/transaksi">Semua transaksi →</a>
+    </div>
+  </section>
+
+  <section id="view-transaksi" class="view" aria-label="Transaksi" hidden>
+    <h1>Transaksi</h1>
+    <p class="lede">Semua pemasukan dan pengeluaran bulan ini. Tambah, ubah, atau hapus — total di dasbor ikut berubah.</p>
+    <form id="tx-form" class="card form-card">
+      <h2 id="tx-form-title">Tambah transaksi</h2>
+      <div class="form-grid">
+        <label>Tanggal <input type="date" id="tx-date" value="2026-11-28" min="2026-11-01" max="2026-11-30" required></label>
+        <label>Deskripsi <input type="text" id="tx-desc" placeholder="cth. Belanja pasar pagi" maxlength="60" required></label>
+        <label>Kategori
+          <select id="tx-category"></select>
+        </label>
+        <label>Jumlah (Rp) <input type="number" id="tx-amount" min="1000" step="500" placeholder="150000" required></label>
+        <label>Jenis
+          <select id="tx-type">
+            <option value="expense">Pengeluaran</option>
+            <option value="income">Pemasukan</option>
+          </select>
+        </label>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit" id="tx-submit">Simpan transaksi</button>
+        <button class="btn btn-ghost" type="button" id="tx-cancel" hidden>Batalkan ubah</button>
+      </div>
+      <p class="form-msg" id="tx-msg" role="status"></p>
+    </form>
+    <div class="card">
+      <div class="filter-row">
+        <label>Cari <input type="search" id="tx-search" placeholder="cari deskripsi…"></label>
+        <label>Kategori <select id="tx-filter-cat"><option value="">Semua kategori</option></select></label>
+        <label>Jenis <select id="tx-filter-type"><option value="">Semua</option><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select></label>
+      </div>
+      <p class="hint" id="tx-count"></p>
+      <div id="tx-list"></div>
+    </div>
+  </section>
+
+  <section id="view-anggaran" class="view" aria-label="Anggaran" hidden>
+    <h1>Anggaran per kategori</h1>
+    <p class="lede">Total anggaran belanja bulan ini <strong id="budget-total"></strong>. Ubah angkanya kapan saja — progress bar langsung menyesuaikan.</p>
+    <div id="budget-list" class="budget-grid"></div>
+  </section>
+
+  <section id="view-laporan" class="view" aria-label="Laporan" hidden>
+    <h1>Laporan November 2026</h1>
+    <p class="lede">Bulan ini vs Oktober 2026, kategori demi kategori. Angka diambil dari transaksi yang tercatat, bukan perkiraan.</p>
+    <div class="two-col">
+      <div class="card">
+        <h2>Bulan ini vs bulan lalu</h2>
+        <div id="month-compare"></div>
+      </div>
+      <div class="card">
+        <h2>Pengeluaran terbesar</h2>
+        <ol class="ranked" id="biggest-list"></ol>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Pengeluaran per kategori</h2>
+      <div id="category-bars"></div>
+    </div>
+    <div class="card tip-card">
+      <h2>Catatan untuk keluarga</h2>
+      <p id="report-tip"></p>
+    </div>
+  </section>
+
+  <section id="view-goals" class="view" aria-label="Target tabungan" hidden>
+    <h1>Target Tabungan</h1>
+    <p class="lede">Tiga target keluarga tahun ini. Tekan “+Rp100.000” setiap kali menyisihkan uang — progress tersimpan di perangkat ini.</p>
+    <div id="goal-list" class="goal-grid"></div>
+    <form id="goal-form" class="card form-card">
+      <h2>Buat target baru</h2>
+      <div class="form-grid">
+        <label>Nama target <input type="text" id="goal-name" placeholder="cth. Renovasi dapur" maxlength="40" required></label>
+        <label>Target (Rp) <input type="number" id="goal-target" min="100000" step="50000" placeholder="5000000" required></label>
+        <label>Sudah terkumpul (Rp) <input type="number" id="goal-saved" min="0" step="50000" value="0"></label>
+      </div>
+      <button class="btn btn-primary" type="submit">Tambah target</button>
+      <p class="form-msg" id="goal-msg" role="status"></p>
+    </form>
+  </section>
+
+  <section id="view-kalkulator" class="view" aria-label="Kalkulator harian" hidden>
+    <h1>Kalkulator Harian</h1>
+    <p class="lede">Berapa yang boleh dibelanjakan tiap hari sampai akhir bulan, supaya anggaran tidak jebol?</p>
+    <div class="two-col">
+      <div class="card">
+        <h2>Sisa harianmu</h2>
+        <p class="big-number" id="daily-allowance"></p>
+        <p id="daily-detail" class="hint"></p>
+        <label class="calc-label">Sisa anggaran belanja yang mau dipakai (Rp)
+          <input type="number" id="calc-budget" min="0" step="10000">
+        </label>
+        <label class="calc-label">Hari tersisa di bulan ini
+          <input type="number" id="calc-days" min="1" max="30" value="2">
+        </label>
+        <p class="hint">Ubah angkanya — hasil di atas langsung berubah.</p>
+      </div>
+      <div class="card">
+        <h2>Aturan 50 / 30 / 20</h2>
+        <p>Dari pemasukan Rp12.500.000, pembagian sehatnya:</p>
+        <ul class="rule-list" id="rule-list"></ul>
+        <p class="hint" id="rule-note"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <p><strong>Rumah Tangga Wijaya</strong> — dibuat untuk Keluarga Wijaya (Budi, Sari, dan dua anak) sebagai alat pencatat anggaran bulanan. Semua data tersimpan di <em>localStorage</em> perangkat ini dan situs tetap berfungsi tanpanya; tidak ada data yang dikirim ke mana pun.</p>
+  <p><a href="#/dashboard">Dasbor</a> · <a href="#/transaksi">Transaksi</a> · <a href="#/anggaran">Anggaran</a> · <a href="#/laporan">Laporan</a> · <a href="#/goals">Target Tabungan</a> · <a href="#/kalkulator">Kalkulator Harian</a></p>
+</footer>
+
+<script src="data.js"></script>
+<script src="state.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
